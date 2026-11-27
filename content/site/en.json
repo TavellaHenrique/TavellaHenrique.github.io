@@ -58,5 +58,24 @@
   },
   "about": {
     "intro": "Learn a little about me, my educational background, what motivates me to develop software, and the goals I hope to achieve."
+  },
+    "home": {
+    "hero_title": "Hello, I'm Henrique Tavella.",
+    "hero_description": "I'm a systems developer, and this website is a practical demonstration. Feel free to explore.",
+    "projects_link": "View projects",
+    "about_link": "About me",
+    "projects_title": "Selected projects",
+    "projects_intro": "A selection of projects that represent what I've been studying, building, and exploring.",
+    "projects_empty": "There are no featured projects yet.",
+    "all_projects": "View all projects",
+    "about_title": "About me",
+    "about_intro": "I enjoy understanding how things work, exploring ideas, and turning problems into solutions. I'm interested in systems development not only for the code itself, but also for the possibilities technology offers to create, experiment, and connect different fields.",
+    "career_title": "I'm looking for my first opportunity in the field.",
+    "career_intro": "I'm looking for an internship or entry-level position in systems development where I can contribute, learn, and grow professionally.",
+    "about_more": "Learn more",
+    "blog_title": "My blog",
+    "blog_intro": "Articles, experiences, ideas, and discoveries throughout my journey in technology.",
+    "posts_empty": "There are no recent posts yet.",
+    "all_posts": "View all posts"
   }
 }

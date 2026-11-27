@@ -1,31 +1,24 @@
 {% extends "base.html" %}
-{% from "macros.html" import contact_card, skill_card %}
 
 {% block content %}
-<section id="home" class="hero section-container">
+<section id="home" class="hero section-container" aria-labelledby="home-title">
     <div class="hero-content">
+            <h1 id="home-title">{{ site_text.home.hero_title }}</h1>
 
-        <span class="handwritten-note">{{ content.hero.note }}</span>
+            <p class="hero-description">
+                {{ site_text.home.hero_description }}
+            </p>
 
-        <h1>
-            {{ content.hero.first_name }}<br>
-            <span>{{ content.hero.last_name }}.</span>
-        </h1>
+            <div class="hero-actions">
+                <a class="primary-link" href="#projects">
+                    {{ site_text.home.projects_link }}
+                </a>
 
-        <h2>{{ content.hero.role }}</h2>
-
-        <p class="hero-description">
-            {{ content.hero.description }}
-        </p>
-
-        <div class="hero-actions">
-            <a class="primary-link" href="#projects">
-                {{ content.hero.projects_link }}
-            </a>
-
-            <a class="secondary-link" href="#contact">
-                {{ content.hero.contact_link }}
-            </a>
+                <a class="secondary-link"
+                href="{{ url_for('main.about') if content.language == 'en' else url_for('main.about_pt_br') }}">
+                    {{ site_text.home.about_link }}
+                </a>
+            </div>
         </div>
     </div>
 
@@ -108,86 +101,154 @@
     </div>
 </section>
 
-<section id="projects" class="content-section section-container">
-    <h2>{{ content.sections.projects }}</h2>
+<section id="projects"
+         class="home-section section-container"
+         aria-labelledby="home-projects-title">
 
-    <article class="project-card">
-        <header class="project-card-header">
-            <span class="project-number">01</span>
-            <div>
-                <span class="project-kicker">{{ content.project.kicker }}</span>
-                <h3>{{ content.project.name }}</h3>
-                <p>{{ content.project.description }}</p>
-            </div>
-        </header>
+    <header class="home-section-header">
+        <h2 id="home-projects-title">
+            {{ site_text.home.projects_title }}
+        </h2>
+        <p>{{ site_text.home.projects_intro }}</p>
+    </header>
 
-        <figure class="project-preview">
-            <img
-                src="{{ url_for('static', filename='images/pong-by-allevat.svg') }}"
-                alt="{{ content.project.image_alt }}"
-                loading="lazy"
-            >
-            <figcaption>{{ content.project.image_caption }}</figcaption>
-        </figure>
+    {% if featured_projects %}
+        <div class="projects-grid home-projects-grid">
+            {% for project in featured_projects %}
+                <article class="project-list-card">
+                    {% if project.cover_image %}
+                        <figure class="project-list-cover">
+                            <img
+                                src="{{ url_for('static', filename=project.cover_image) }}"
+                                alt="{{ project.cover_alt }}"
+                                loading="lazy"
+                            >
+                            {% if project.cover_caption %}
+                                <figcaption>{{ project.cover_caption }}</figcaption>
+                            {% endif %}
+                        </figure>
+                    {% endif %}
 
-        <div class="project-details">
-            <section class="project-detail">
-                <h4>{{ content.project.objective }}</h4>
-                <p>{{ content.project.objective_description }}</p>
-            </section>
+                    <div class="project-list-content">
+                        <div class="project-list-meta">
+                            <span class="project-status project-status-{{ project.status }}">
+                                {{ site_text.projects.status.get(
+                                    project.status,
+                                    site_text.projects.status.unknown
+                                ) }}
+                            </span>
 
-            <section class="project-detail">
-                <h4>{{ content.project.features_title }}</h4>
-                <ul class="project-feature-list">
-{% for feature in content.project.features -%}
-                    <li>{{ feature }}</li>
-{%- endfor %}
-                </ul>
-            </section>
+                            {% if project.featured %}
+                                <span class="project-featured">
+                                    {{ site_text.projects.featured }}
+                                </span>
+                            {% endif %}
+                        </div>
 
-            <section class="project-detail">
-                <h4>{{ content.project.technology_title }}</h4>
-                <div class="technology-list">
-{% for technology in content.project.technologies -%}
-                    <span>{{ technology }}</span>
-{%- endfor %}
-                </div>
-            </section>
+                        <h3>{{ project.title }}</h3>
 
-            <a
-                class="project-repository"
-                href="https://github.com/TavellaHenrique/PongByAllevat"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                {{ content.project.repository }} ↗
-            </a>
+                        <p class="project-list-description">
+                            {{ project.description }}
+                        </p>
+
+                        {% if project.technologies %}
+                            <div class="project-list-technologies">
+                                <h4>{{ site_text.projects.technologies }}</h4>
+                                <ul>
+                                    {% for technology in project.technologies %}
+                                        <li>{{ technology }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+
+                        {% if project.tags %}
+                            <ul class="project-list-tags"
+                                aria-label="{{ site_text.projects.tags }}">
+                                {% for tag in project.tags %}
+                                    <li>{{ tag }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        <div class="project-list-links">
+                            <a
+                                class="project-list-detail-link"
+                                href="{{ url_for('main.project_detail', slug=project.slug)
+                                    if content.language == 'en'
+                                    else url_for('main.project_detail_pt_br', slug=project.slug) }}"
+                            >
+                                {{ site_text.projects.view_details }}
+                            </a>
+
+                            {% if project.links.github %}
+                                <a
+                                    href="{{ project.links.github }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {{ site_text.projects.source_code }}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
         </div>
-    </article>
+    {% else %}
+        <p>{{ site_text.home.projects_empty }}</p>
+    {% endif %}
+
+    <a class="home-section-link"
+       href="{{ url_for('main.projects') if content.language == 'en' else url_for('main.projects_pt_br') }}">
+        {{ site_text.home.all_projects }}
+    </a>
 </section>
 
-<section id="skills" class="content-section section-container">
-    <h2>{{ content.sections.skills }} <span class="handwritten-note">{{ content.skills.note }}</span></h2>
 
-    <div class="skills-grid">
-{% for category in content.skills.categories -%}
-        {{ skill_card(category) }}
-{%- endfor %}
+<section id="about"
+         class="home-section home-about-section section-container"
+         aria-labelledby="home-about-title">
+
+    <div class="home-about-content">
+        <h2 id="home-about-title">
+            {{ site_text.home.about_title }}
+        </h2>
+
+        <p>{{ site_text.home.about_intro }}</p>
+
+        <h3>{{ site_text.home.career_title }}</h3>
+
+        <p>{{ site_text.home.career_intro }}</p>
+
+        <a class="home-section-link"
+           href="{{ url_for('main.about') if content.language == 'en' else url_for('main.about_pt_br') }}">
+            {{ site_text.home.about_more }}
+        </a>
     </div>
 </section>
 
-<section id="contact" class="content-section contact-section section-container">
-    <div class="contact-heading">
-        <h2>{{ content.sections.contact }}</h2>
-        <h3>{{ content.contact.heading }}</h3>
+<section id="blog"
+         class="home-section section-container"
+         aria-labelledby="home-blog-title">
 
-        <p>{{ content.contact.description }}</p>
-    </div>
+    <header class="home-section-header">
+        <h2 id="home-blog-title">
+            {{ site_text.home.blog_title }}
+        </h2>
+        <p>{{ site_text.home.blog_intro }}</p>
+    </header>
 
-    <div class="contact-grid">
-{% for card in content.contact.cards -%}
-        {{ contact_card(card) }}
-{%- endfor %}
-    </div>
+    {% if recent_posts %}
+        {% set posts = recent_posts %}
+        {% include "blog/_post_cards.html" %}
+    {% else %}
+        <p>{{ site_text.home.posts_empty }}</p>
+    {% endif %}
+
+    <a class="home-section-link"
+       href="{{ url_for('main.blog') if content.language == 'en' else url_for('main.blog_pt_br') }}">
+        {{ site_text.home.all_posts }}
+    </a>
 </section>
 {% endblock %}

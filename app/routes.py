@@ -300,6 +300,28 @@ def get_localized_posts(language: str) -> list[dict]:
     return localized_posts
 
 
+def get_home_context(language: str) -> dict:
+    """Prepare featured projects and recent published posts for the homepage."""
+    home_settings = content_loader.load_site_settings().get("home", {})
+    featured_project_ids = home_settings.get("featured_project_ids", [])
+    featured_project_count = home_settings.get("featured_project_count", 3)
+    recent_post_count = home_settings.get("recent_post_count", 3)
+
+    projects = get_localized_projects(language)
+    featured_projects = [
+        project
+        for project in projects
+        if project["id"] in featured_project_ids and project.get("featured", False)
+    ][:featured_project_count]
+
+    recent_posts = get_localized_posts(language)[:recent_post_count]
+
+    return {
+        "featured_projects": featured_projects,
+        "recent_posts": recent_posts,
+    }
+
+
 def find_post_by_slug(slug: str, language: str) -> dict | None:
     """Find a published post by its localized slug."""
     language_key = "pt-br" if language == "pt-br" else "en"
@@ -369,13 +391,23 @@ def get_post_details(post: dict, language: str) -> dict:
 @main.route("/")
 def index():
     """Render the English homepage."""
-    return render_page("en", "home", "index.html")
+    return render_page(
+        "en",
+        "home",
+        "index.html",
+        extra_context=get_home_context("en"),
+    )
 
 
 @main.route("/pt-br/")
 def index_pt_br():
     """Render the Brazilian Portuguese homepage."""
-    return render_page("pt-br", "home", "index.html")
+    return render_page(
+        "pt-br",
+        "home",
+        "index.html",
+        extra_context=get_home_context("pt-br"),
+    )
 
 
 @main.route("/projects/")
