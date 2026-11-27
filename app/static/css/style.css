@@ -1561,6 +1561,16 @@ button:focus-visible {
     border-top: 1px solid var(--border);
 }
 
+.blog-post-related-project a {
+    color: var(--foreground);
+    text-decoration: 1px solid underline var(--accent);
+    text-underline-offset: 4px;
+}
+
+.blog-post-related-project a:hover {
+    color: var(--accent);
+}
+
 .blog-post-detail-footer {
     margin-top: 3rem;
     padding-top: 1.5rem;
