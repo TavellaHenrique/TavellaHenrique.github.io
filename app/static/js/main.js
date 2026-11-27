@@ -164,6 +164,35 @@ if (languagePicker && languageToggle && languageMenu) {
             languageOptions[languageOptions.length - 1].focus();
         }
     });
+
+    // Track whether the user is navigating with the keyboard.
+    let isKeyboardNavigation = false;
+
+    // Enable keyboard navigation mode when using Tab.
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Tab") {
+            isKeyboardNavigation = true;
+        }
+    });
+
+    // Disable keyboard navigation mode when using the pointer.
+    document.addEventListener("pointerdown", () => {
+        isKeyboardNavigation = false;
+    });
+
+    // Open the language menu only during keyboard navigation.
+    languagePicker.addEventListener("focusin", () => {
+        if (isKeyboardNavigation) {
+            openLanguageMenu();
+        }
+    });
+
+    // Close the language menu when focus leaves the picker.
+    languagePicker.addEventListener("focusout", (event) => {
+        if (!languagePicker.contains(event.relatedTarget)) {
+            closeLanguageMenu();
+        }
+    });
 }
 
 // Initialize blog search and tag filtering when the controls exist.
