@@ -1,10 +1,10 @@
 """Localized routes for the portfolio website."""
 
+from datetime import datetime
 from pathlib import Path
 
 from flask import Blueprint, abort, render_template, request, url_for
 
-from app.content import CONTENT
 from app.services.content_loader import ContentLoader
 from app.services.markdown_renderer import MarkdownRenderer
 
@@ -69,7 +69,9 @@ def render_page(
     title_section: str = "portfolio",
 ):
     """Render a page with localized content and SEO metadata."""
-    localized_content = CONTENT["en" if language == "en" else "pt-br"]
+    profile = content_loader.load_profile(language)
+    language_code = "pt-BR" if language == "pt-br" else "en"
+    current_year = datetime.now().year
     site_text = content_loader.load_site_text(language)
 
     # Load global site settings.
@@ -96,7 +98,7 @@ def render_page(
             title_section,
             site_text["navigation"][page],
         ),
-        "meta_description": localized_content["site"]["description"],
+        "meta_description": site_text["description"],
         "og_type": "website",
         # Define the default social sharing image.
         "og_image": (f"{site_url}{url_for('static', filename='images/og-image-home.png')}"),
@@ -107,7 +109,20 @@ def render_page(
 
     # Build the template context and allow page-specific overrides.
     context = {
-        "content": localized_content,
+        "content": {
+            "language": language_code,
+            "site": {
+                "brand": site_text["footer"]["signature"],
+                "title": site_text["title"],
+                "description": site_text["description"],
+                "author": profile["full_name"],
+            },
+            "accessibility": site_text["accessibility"],
+            "footer": {
+                "copyright": site_text["footer"]["copyright"],
+                "year": current_year,
+            },
+        },
         "site_text": site_text,
         "current_page": page,
         "page_title": site_text["navigation"][page],

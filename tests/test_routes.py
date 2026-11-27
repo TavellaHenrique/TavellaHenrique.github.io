@@ -1010,24 +1010,6 @@ def test_render_page_provides_default_metadata(client, monkeypatch):
         },
     )
 
-    # Provide synthetic localized content.
-    monkeypatch.setattr(
-        routes,
-        "CONTENT",
-        {
-            "en": {
-                "site": {
-                    "description": "Synthetic site description.",
-                },
-            },
-            "pt-br": {
-                "site": {
-                    "description": "Descrição sintética do site.",
-                },
-            },
-        },
-    )
-
     # Provide synthetic global site settings.
     monkeypatch.setattr(
         routes.content_loader,
@@ -1057,12 +1039,35 @@ def test_render_page_provides_default_metadata(client, monkeypatch):
         routes.content_loader,
         "load_site_text",
         lambda language: {
+            "title": "Synthetic Site",
+            "description": "Synthetic site description.",
             "navigation": {
                 "home": "Synthetic Home",
                 "projects": "Synthetic Projects",
                 "blog": "Synthetic Blog",
                 "about": "Synthetic About",
-            }
+            },
+            "footer": {
+                "signature": "<< Synthetic Site >>",
+                "copyright": "© {year} Synthetic Author",
+                "contacts_label": "Contact",
+            },
+            "accessibility": {
+                "skip_to_content": "Skip to content",
+                "home_link": "Synthetic Home",
+                "main_navigation": "Main navigation",
+                "language_selector": "Select language",
+                "theme_toggle": "Toggle color theme",
+            },
+        },
+    )
+
+    monkeypatch.setattr(
+        routes.content_loader,
+        "load_profile",
+        lambda language: {
+            "full_name": "Synthetic Author",
+            "links": [],
         },
     )
 
@@ -1110,26 +1115,39 @@ def test_render_page_overrides_metadata_and_preserves_extra_context(
     """Verify custom metadata and additional context are preserved."""
     from app import routes
 
-    # Provide synthetic localized content.
-    monkeypatch.setattr(
-        routes,
-        "CONTENT",
-        {
-            "en": {"site": {"description": "Default description."}},
-            "pt-br": {"site": {"description": "Descrição padrão."}},
-        },
-    )
-
     monkeypatch.setattr(
         routes.content_loader,
         "load_site_text",
         lambda language: {
+            "title": "Synthetic Site",
+            "description": "Default description.",
             "navigation": {
                 "home": "Home",
                 "projects": "Projects",
                 "blog": "Blog",
                 "about": "About",
-            }
+            },
+            "footer": {
+                "signature": "<< Synthetic Site >>",
+                "copyright": "© {year} Synthetic Author",
+                "contacts_label": "Contact",
+            },
+            "accessibility": {
+                "skip_to_content": "Skip to content",
+                "home_link": "Synthetic Home",
+                "main_navigation": "Main navigation",
+                "language_selector": "Select language",
+                "theme_toggle": "Toggle color theme",
+            },
+        },
+    )
+
+    monkeypatch.setattr(
+        routes.content_loader,
+        "load_profile",
+        lambda language: {
+            "full_name": "Synthetic Author",
+            "links": [],
         },
     )
 

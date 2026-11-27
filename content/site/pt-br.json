@@ -77,5 +77,12 @@
     "blog_intro": "Artigos, experiências, ideias e descobertas ao longo da minha jornada na tecnologia.",
     "posts_empty": "Ainda não há publicações recentes.",
     "all_posts": "Ver todas as publicações"
+  },
+  "accessibility": {
+    "skip_to_content": "Pular para o conteúdo",
+    "home_link": "Allevathings - Início",
+    "main_navigation": "Navegação principal",
+    "language_selector": "Selecionar idioma",
+    "theme_toggle": "Alternar tema de cores"
   }
 }
