@@ -31,7 +31,12 @@ def test_load_site_settings_and_localized_text() -> None:
 
 def test_load_project_metadata_and_markdown() -> None:
     loader = ContentLoader(CONTENT_ROOT)
-    project = loader.load_projects()[0]
+
+    project = next(
+        project
+        for project in loader.load_projects()
+        if project["id"] == "pong-by-allevat"
+    )
 
     body = loader.load_project_markdown(project, "pt-br")
 
