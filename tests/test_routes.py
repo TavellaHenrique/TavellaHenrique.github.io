@@ -1,6 +1,7 @@
 """Tests for localized website routes."""
 
 import re
+from pathlib import Path
 
 import pytest
 
@@ -89,6 +90,8 @@ def make_post(
             "en": "en.md",
             "pt-br": "pt-br.md",
         },
+        # Point test metadata at existing Markdown fixtures for availability checks.
+        "_content_directory": Path(__file__).parents[1] / "content" / "posts" / "example",
     }
 
 
@@ -557,6 +560,25 @@ def test_blog_listing_excludes_drafts(client, monkeypatch):
     assert response.status_code == 200
     assert "Test Article" in html
     assert "draft-post" not in html
+
+
+def test_blog_listings_only_include_posts_with_available_localized_content(client):
+    """Verify empty language placeholders are excluded from the localized listings."""
+    english_response = client.get("/blog/")
+    portuguese_response = client.get("/pt-br/blog/")
+
+    assert "One small post for the blog, one giant leap for the dev" not in (
+        english_response.get_data(as_text=True)
+    )
+    assert "Um pequeno post para o blog, um gigantesco passo para o dev" in (
+        portuguese_response.get_data(as_text=True)
+    )
+
+
+def test_post_detail_route_is_not_available_for_empty_translation(client):
+    """Verify only the post's non-empty Portuguese version is publicly accessible."""
+    assert client.get("/blog/blog-introduction/").status_code == 404
+    assert client.get("/pt-br/blog/blog-introduction/").status_code == 200
 
 
 def test_english_post_detail_page(client, monkeypatch):

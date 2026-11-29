@@ -49,6 +49,32 @@ def test_missing_markdown_file_is_reported(tmp_path: Path) -> None:
     assert any("content file 'en.md' is missing" in error for error in errors)
 
 
+def test_published_post_rejects_empty_primary_language_content(tmp_path: Path) -> None:
+    content_root = tmp_path / "content"
+    post_directory = content_root / "posts" / "empty-primary"
+    post_directory.mkdir(parents=True)
+    metadata = {
+        "id": "empty-primary",
+        "slug": {"en": "empty-primary", "pt-br": "primario-vazio"},
+        "title": {"en": "Empty Primary", "pt-br": "Idioma principal vazio"},
+        "description": {"en": "Description", "pt-br": "Descrição"},
+        "status": "published",
+        "language": "en",
+        "published_at": "2026-11-29",
+        "tags": [],
+        "content_files": {"en": "en.md", "pt-br": "pt-br.md"},
+    }
+    import json
+
+    (post_directory / "post.json").write_text(json.dumps(metadata), encoding="utf-8")
+    (post_directory / "en.md").write_text(" \n", encoding="utf-8")
+    (post_directory / "pt-br.md").write_text("Conteúdo em português", encoding="utf-8")
+
+    errors = ContentValidator(content_root).validate_posts()
+
+    assert any("primary-language content 'en.md' must not be empty" in error for error in errors)
+
+
 def test_date_order_validation_reports_completion_before_start(tmp_path: Path) -> None:
     content_root = tmp_path / "content"
     project_directory = content_root / "projects" / "bad-dates"

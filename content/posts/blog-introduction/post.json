@@ -1,5 +1,5 @@
 {
-  "id": "blog_introduction",
+  "id": "blog-introduction",
   "slug": {
     "en": "blog-introduction",
     "pt-br": "blog-introduction"
@@ -13,10 +13,12 @@
     "pt-br": "Uma representação do que eu imagino para este blog."
   },
   "status": "published",
-  "language": "en",
+  "language": "pt-br",
   "published_at": "2026-11-29",
   "updated_at": null,
-  "tags": ["introduction"],
+  "tags": [
+    "introduction"
+  ],
   "cover_image": null,
   "related_project_id": null,
   "featured": true,

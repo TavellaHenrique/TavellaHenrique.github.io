@@ -192,6 +192,19 @@ class ContentValidator:
             self._validate_local_media(post.get("cover_image"), path, errors)
             if post.get("status") == "published" and not post.get("published_at"):
                 errors.append(f"{path}: published posts require 'published_at'.")
+            if post.get("status") == "published":
+                primary_language = post.get("language")
+                primary_file = (post.get("content_files") or {}).get(primary_language)
+                if isinstance(primary_file, str) and primary_file:
+                    primary_path = path.parent / primary_file
+                    if (
+                        primary_path.is_file()
+                        and not primary_path.read_text(encoding="utf-8").strip()
+                    ):
+                        errors.append(
+                            f"{path}: published post primary-language content "
+                            f"'{primary_file}' must not be empty."
+                        )
             self._validate_date_order(
                 post.get("published_at"), post.get("updated_at"), path, errors
             )

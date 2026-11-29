@@ -82,6 +82,14 @@ class ContentLoader:
         path = self._resolve_path(post_directory / file_name)
         return path.read_text(encoding="utf-8")
 
+    def has_post_content(self, post: dict[str, Any], language: str) -> bool:
+        """Return whether a post has non-empty Markdown content for a language."""
+        try:
+            return bool(self.load_post_markdown(post, language).strip())
+        except (FileNotFoundError, ValueError):
+            # Missing or invalid localized files should not create public routes.
+            return False
+
     def _resolve_path(self, path: Path | str) -> Path:
         """Resolve a content path and prevent access outside the content root."""
         candidate = Path(path)

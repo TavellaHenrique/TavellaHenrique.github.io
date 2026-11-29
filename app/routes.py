@@ -233,9 +233,9 @@ def get_project_details(project: dict, language: str) -> dict:
         post_slug = post_data.get("slug", {}).get(language_key)
         post_title = post_data.get("title", {}).get(language_key)
 
-        # Only include posts available in the requested language.
+        # Only include posts with non-empty content in the requested language.
         if (
-            language_key not in post_data.get("content_files", {})
+            not content_loader.has_post_content(post_data, language_key)
             or not post_slug
             or not post_title
         ):
@@ -282,10 +282,8 @@ def get_localized_posts(language: str) -> list[dict]:
     localized_posts = []
 
     for post in posts:
-        content_files = post.get("content_files", {})
-
-        # Only include posts with content available in the requested language.
-        if language_key not in content_files:
+        # Empty placeholder Markdown files do not represent published translations.
+        if not content_loader.has_post_content(post, language_key):
             continue
 
         slug = post.get("slug", {}).get(language_key)
@@ -579,8 +577,13 @@ def post_detail(slug: str):
     if post_data is None:
         abort(404)
 
+    if not content_loader.has_post_content(post_data, "en"):
+        abort(404)
+
     post = get_post_details(post_data, "en")
     portuguese_slug = post_data.get("slug", {}).get("pt-br")
+    if not content_loader.has_post_content(post_data, "pt-br"):
+        portuguese_slug = None
 
     language_urls = {
         "en": url_for("main.post_detail", slug=slug),
@@ -621,8 +624,13 @@ def post_detail_pt_br(slug: str):
     if post_data is None:
         abort(404)
 
+    if not content_loader.has_post_content(post_data, "pt-br"):
+        abort(404)
+
     post = get_post_details(post_data, "pt-br")
     english_slug = post_data.get("slug", {}).get("en")
+    if not content_loader.has_post_content(post_data, "en"):
+        english_slug = None
 
     language_urls = {
         "en": (
