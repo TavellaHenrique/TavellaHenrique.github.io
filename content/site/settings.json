@@ -1,0 +1,19 @@
+{
+  "site_name": "Allevathings",
+  "site_url": "https://tavellahenrique.github.io",
+  "default_language": "en",
+  "supported_languages": ["en", "pt-br"],
+  "home": {
+    "featured_project_ids": ["markdown-text-editor"],
+    "featured_project_count": 3,
+    "recent_post_count": 3
+  },
+  "theme": {
+    "default": "system",
+    "available": ["light", "dark"]
+  },
+  "content": {
+    "projects_directory": "projects",
+    "posts_directory": "posts"
+  }
+}

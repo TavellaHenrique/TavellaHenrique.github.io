@@ -1,0 +1,88 @@
+{
+  "title": "Allevathings",
+  "description": "Portfolio and blog",
+  "navigation": {
+    "home": "Home",
+    "projects": "Projects",
+    "blog": "Blog",
+    "about": "About"
+  },
+  "projects": {
+    "intro": "A collection of projects exploring programming, software development, and practical problem-solving.",
+    "featured": "Featured",
+    "status": {
+      "completed": "Completed",
+      "in_progress": "In progress",
+      "archived": "Archived",
+      "unknown": "Unknown",
+      "tags": "Tags"
+    },
+    "technologies": "Technologies",
+    "source_code": "Source code",
+    "back_to_projects": "Back to projects",
+    "project_links": "Project links",
+    "live_demo": "Live demo",
+    "view_details": "View project",
+    "related_posts": "Related articles"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Articles, notes, and learnings about software development.",
+    "featured": "Featured",
+    "tags": "Tags",
+    "read_more": "Read article",
+    "empty": "No articles published yet.",
+    "back_to_blog": "Back to blog",
+    "published_at": "Published",
+    "updated_at": "Updated",
+    "related_project": "Related project",
+    "tag_heading": "Posts tagged",
+    "tag_intro": "Articles associated with this tag.",
+    "search_label": "Search articles",
+    "search_placeholder": "Search by title, description or tag...",
+    "search_language_notice": "Search is limited to articles in English.",
+    "filter_label": "Filter by tag",
+    "all_tags": "All tags",
+    "clear_filters": "Clear filters",
+    "search_no_results": "No articles match your search.",
+    "search_results": "{count} articles found",
+    "pagination_label": "Article pagination",
+    "previous_page": "Previous page",
+    "next_page": "Next page",
+    "page_status": "Page {current} of {total}"
+  },
+  "footer": {
+    "signature": "<< Allevathings >>",
+    "copyright": "© {year} Henrique Tavella",
+    "contacts_label": "Contact"
+  },
+  "about": {
+    "intro": "Learn a little about me, my educational background, what motivates me to develop software, and the goals I hope to achieve."
+  },
+  "home": {
+    "hero_title": "Hello, I'm Henrique Tavella.",
+    "hero_description": "I'm a systems developer, and this website is a practical demonstration. Feel free to explore.",
+    "projects_link": "View projects",
+    "about_link": "About me",
+    "projects_title": "Selected projects",
+    "projects_intro": "A selection of projects that represent what I've been studying, building, and exploring.",
+    "projects_empty": "There are no featured projects yet.",
+    "all_projects": "View all projects",
+    "about_title": "About me",
+    "about_intro": "I enjoy understanding how things work, exploring ideas, and turning problems into solutions. I'm interested in systems development not only for the code itself, but also for the possibilities technology offers to create, experiment, and connect different fields.",
+    "career_title": "I'm looking for my first opportunity in the field.",
+    "career_intro": "I'm looking for an internship or entry-level position in systems development where I can contribute, learn, and grow professionally.",
+    "about_more": "Learn more",
+    "blog_title": "My blog",
+    "blog_intro": "Articles, experiences, ideas, and discoveries throughout my journey in technology.",
+    "posts_empty": "There are no recent posts yet.",
+    "all_posts": "View all posts"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "home_link": "Allevathings - Home",
+    "main_navigation": "Main navigation",
+    "language_selector": "Select language",
+    "theme_toggle": "Toggle color theme"
+  }
+}

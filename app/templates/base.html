@@ -4,30 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="{{ content.site.description }}">
+    <!-- SEO metadata -->
+    <meta
+        name="description"
+        content="{{ meta_description | default(content.site.description) }}"
+    >
     <meta name="author" content="{{ content.site.author }}">
 
-    <title>{{ content.site.title }}</title>
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <!-- Alternate language versions -->
+    <link
+        rel="alternate"
+        hreflang="en"
+        href="{{ alternate_language_urls['en'] }}"
+    >
+    <link
+        rel="alternate"
+        hreflang="pt-BR"
+        href="{{ alternate_language_urls['pt-br'] }}"
+    >
+    <link
+        rel="alternate"
+        hreflang="x-default"
+        href="{{ alternate_language_urls['en'] }}"
+    >
+
+    <title>{{ meta_title | default(content.site.title) }}</title>
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="{{ meta_title | default(content.site.title) }}">
+    <meta
+        property="og:description"
+        content="{{ meta_description | default(content.site.description) }}"
+    >
+    <meta property="og:type" content="{{ og_type | default('website') }}">
+    <meta property="og:site_name" content="{{ content.site.brand }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ og_image }}">
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta_title | default(content.site.title) }}">
+    <meta
+        name="twitter:description"
+        content="{{ meta_description | default(content.site.description) }}"
+    >
+    <meta name="twitter:image" content="{{ og_image }}">
 
     <!-- Load the portfolio typography from Google Fonts. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+        defer
+    ></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">
+        {{ content.accessibility.skip_to_content }}
+    </a>
+
     <header class="site-header">
-        <a class="logo" href="#home" aria-label="{{ content.accessibility.home_link }}">
+        <a
+            class="logo"
+            href="{{ url_for('main.index') if content.language == 'en' else url_for('main.index_pt_br') }}"
+            aria-label="{{ content.accessibility.home_link }}"
+        >
             {{ content.site.brand }}
         </a>
 
-        <nav class="main-navigation" aria-label="{{ content.accessibility.main_navigation }}">
-            <a href="#home">{{ content.navigation.home }}</a>
-            <a href="#projects">{{ content.navigation.projects }}</a>
-            <a href="#skills">{{ content.navigation.skills }}</a>
-            <a href="#contact">{{ content.navigation.contact }}</a>
+        <nav
+            class="main-navigation"
+            aria-label="{{ content.accessibility.main_navigation }}"
+        >
+            {% for page in ["home", "projects", "blog", "about"] %}
+                <a
+                    href="{{ url_for(LANGUAGE_ROUTES[content.language.lower()][page]) }}"
+                    class="{% if current_page == page %}is-active{% endif %}"
+                    {% if current_page == page %}aria-current="page"{% endif %}
+                >
+                    {{ site_text.navigation[page] }}
+                </a>
+            {% endfor %}
         </nav>
 
         <div class="header-controls">
@@ -36,11 +105,10 @@
                     class="language-toggle"
                     type="button"
                     aria-label="{{ content.accessibility.language_selector }}"
-                    aria-haspopup="listbox"
                     aria-expanded="false"
                     aria-controls="language-options"
                 >
-                    <span class="language-toggle-label" aria-live="polite">
+                    <span class="language-toggle-label">
                         {{ "PT-BR" if content.language == "pt-BR" else "EN" }}
                     </span>
                     <svg
@@ -56,18 +124,14 @@
                 <ul
                     class="language-menu"
                     id="language-options"
-                    role="listbox"
                     aria-label="{{ content.accessibility.language_selector }}"
                 >
                     <li>
                         <a
                             class="language-option {% if content.language == 'pt-BR' %}is-selected{% endif %}"
-                            href="{{ url_for('main.index_pt_br') }}"
-                            role="option"
-                            aria-selected="{{ 'true' if content.language == 'pt-BR' else 'false' }}"
+                            href="{{ language_urls['pt-br'] }}"
                             data-lang="pt-br"
                             data-value="PT-BR"
-                            data-url="{{ url_for('main.index_pt_br') }}"
                         >
                             <span class="language-option-code">PT-BR</span>
                             <span class="language-option-label">Português (Brasil)</span>
@@ -76,12 +140,9 @@
                     <li>
                         <a
                             class="language-option {% if content.language != 'pt-BR' %}is-selected{% endif %}"
-                            href="{{ url_for('main.index') }}"
-                            role="option"
-                            aria-selected="{{ 'true' if content.language != 'pt-BR' else 'false' }}"
+                            href="{{ language_urls['en'] }}"
                             data-lang="en"
                             data-value="EN"
-                            data-url="{{ url_for('main.index') }}"
                         >
                             <span class="language-option-code">EN</span>
                             <span class="language-option-label">English</span>
@@ -101,13 +162,26 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         {% block content %}{% endblock %}
     </main>
 
     <footer class="site-footer">
         <p>{{ content.footer.copyright.format(year=content.footer.year) }}</p>
-        <p class="logo">{{ content.contact.signature }}</p>
+        <nav class="footer-contacts" aria-label="{{ site_text.footer.contacts_label }}">
+            {% for link in profile.links %}
+                <a href="{{ link.url }}"{% if link.url.startswith('https://') %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                    {{ link.label }}
+                </a>
+            {% endfor %}
+        </nav>
+        <a
+            class="logo"
+            href="{{ url_for('main.index') if content.language == 'en' else url_for('main.index_pt_br') }}"
+            aria-label="{{ content.accessibility.home_link }}"
+        >
+            {{ content.site.brand }}
+        </a>
     </footer>
 </body>
 </html>
