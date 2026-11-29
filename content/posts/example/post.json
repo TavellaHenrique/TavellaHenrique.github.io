@@ -12,7 +12,7 @@
     "en": "An example post.",
     "pt-br": "Um artigo de exemplo."
   },
-  "status": "published",
+  "status": "draft",
   "language": "en",
   "published_at": "2026-11-22",
   "updated_at": "2026-11-23",
