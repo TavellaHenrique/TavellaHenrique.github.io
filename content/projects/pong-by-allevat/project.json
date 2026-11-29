@@ -13,7 +13,7 @@
     "pt-br": "Uma reprodução do clássico Pong, desenvolvida para explorar o Pygame por meio de um projeto conhecido e concreto."
   },
   "status": "completed",
-  "featured": true,
+  "featured": false,
   "technologies": [
     "Python 3.12",
     "Pygame"
@@ -31,7 +31,7 @@
     "demo": null
   },
   "related_post_ids": [],
-  "order": 10,
+  "order": 2,
   "content_files": {
     "en": "en.md",
     "pt-br": "pt-br.md"

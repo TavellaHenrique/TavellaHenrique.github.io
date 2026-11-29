@@ -1,0 +1,45 @@
+{
+  "id": "markdown-text-editor",
+  "slug": {
+    "en": "markdown-text-editor",
+    "pt-br": "markdown-text-editor"
+  },
+  "title": {
+    "en": "Markdown Text Editor",
+    "pt-br": "Markdown Text Editor"
+  },
+  "short_description": {
+    "en": "Desktop Markdown (.md) text editor with real-time preview of the resulting HTML.",
+    "pt-br": "Editor de texto markdown (.md) com visualização do HTML resultante em tempo real."
+  },
+  "status": "in_progress",
+  "featured": true,
+  "technologies": [
+    "Python",
+    "pytest"
+  ],
+  "tags": [
+  ],
+  "start_date": "2026-11-05",
+  "completion_date": null,
+  "cover_image": null,
+  "media": [],
+  "links": {
+    "github": "https://github.com/TavellaHenrique/MarkdownTextEditor",
+    "demo": null
+  },
+  "related_post_ids": [],
+  "order": 1,
+  "content_files": {
+    "en": "en.md",
+    "pt-br": "pt-br.md"
+  },
+  "cover_alt": {
+    "en": null,
+    "pt-br": null
+  },
+  "cover_caption": {
+    "en": null,
+    "pt-br": null
+  }
+}

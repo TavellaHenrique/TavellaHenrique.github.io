@@ -4,7 +4,7 @@
   "default_language": "en",
   "supported_languages": ["en", "pt-br"],
   "home": {
-    "featured_project_ids": ["pong-by-allevat"],
+    "featured_project_ids": ["markdown-text-editor"],
     "featured_project_count": 3,
     "recent_post_count": 3
   },

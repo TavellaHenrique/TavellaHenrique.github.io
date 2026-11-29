@@ -2,6 +2,7 @@
 
 Explore Pygame by reproducing a well-known game.
 
+
 ## Implemented features
 
 - Local matches for two players or against the computer

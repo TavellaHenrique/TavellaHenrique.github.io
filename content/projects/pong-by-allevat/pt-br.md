@@ -2,6 +2,7 @@
 
 Explorar o Pygame reproduzindo um jogo conhecido.
 
+
 ## Funcionalidades implementadas
 
 - Partidas locais para dois jogadores ou contra o computador
