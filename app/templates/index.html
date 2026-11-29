@@ -3,22 +3,21 @@
 {% block content %}
 <section id="home" class="hero section-container" aria-labelledby="home-title">
     <div class="hero-content">
-            <h1 id="home-title">{{ site_text.home.hero_title }}</h1>
+        <h1 id="home-title">{{ site_text.home.hero_title }}</h1>
 
-            <p class="hero-description">
-                {{ site_text.home.hero_description }}
-            </p>
+        <p class="hero-description">
+            {{ site_text.home.hero_description }}
+        </p>
 
-            <div class="hero-actions">
-                <a class="primary-link" href="#projects">
-                    {{ site_text.home.projects_link }}
-                </a>
+        <div class="hero-actions">
+            <a class="primary-link" href="#projects">
+                {{ site_text.home.projects_link }}
+            </a>
 
-                <a class="secondary-link"
-                href="{{ url_for('main.about') if content.language == 'en' else url_for('main.about_pt_br') }}">
-                    {{ site_text.home.about_link }}
-                </a>
-            </div>
+            <a class="secondary-link"
+            href="{{ url_for('main.about') if content.language == 'en' else url_for('main.about_pt_br') }}">
+                {{ site_text.home.about_link }}
+            </a>
         </div>
     </div>
 
