@@ -80,15 +80,20 @@ def render_page(
     alternate_language = "pt-br" if language == "en" else "en"
     alternate_endpoint = LANGUAGE_ROUTES[alternate_language][page]
 
+    # Define the localized URLs for the current page.
     language_urls = {
         "en": url_for(LANGUAGE_ROUTES["en"][page]),
         "pt-br": url_for(LANGUAGE_ROUTES["pt-br"][page]),
     }
 
+    # Use page-specific URLs when provided, such as project or post details.
+    page_language_urls = (extra_context or {}).get("language_urls", language_urls)
+
     # Build absolute URLs for each language version.
     site_url = site_settings["site_url"].rstrip("/")
     absolute_language_urls = {
-        language_code: f"{site_url}{path}" for language_code, path in language_urls.items()
+        language: f"{site_url}{path}"
+        for language, path in page_language_urls.items()
     }
 
     # Define default metadata for the current page.

@@ -1245,18 +1245,6 @@ button:focus-visible {
     font-size: 0.8rem;
 }
 
-.contact-arrow {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    color: var(--accent);
-    transition: transform 0.2s;
-}
-
-.contact-card:hover .contact-arrow {
-    transform: translate(2px, -2px);
-}
-
 .contact-closing {
     display: flex;
     align-items: center;
