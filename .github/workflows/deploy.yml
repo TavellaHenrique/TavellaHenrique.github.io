@@ -54,13 +54,16 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      # Upload the generated website.
+      # Upload the generated website with a unique artifact name.
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # Publish the website.
+      # Publish the website using the artifact from this attempt.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
