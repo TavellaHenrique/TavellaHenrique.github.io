@@ -1,0 +1,27 @@
+{
+  "id": "blog_introduction",
+  "slug": {
+    "en": "blog-introduction",
+    "pt-br": "blog-introduction"
+  },
+  "title": {
+    "en": "One small post for the blog, one giant leap for the dev",
+    "pt-br": "Um pequeno post para o blog, um gigantesco passo para o dev"
+  },
+  "description": {
+    "en": "Only the Brazilian Portuguese version of this post is ready.",
+    "pt-br": "Uma representação do que eu imagino para este blog."
+  },
+  "status": "published",
+  "language": "en",
+  "published_at": "2026-11-29",
+  "updated_at": null,
+  "tags": ["introduction"],
+  "cover_image": null,
+  "related_project_id": null,
+  "featured": true,
+  "content_files": {
+    "en": "en.md",
+    "pt-br": "pt-br.md"
+  }
+}

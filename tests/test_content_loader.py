@@ -33,9 +33,7 @@ def test_load_project_metadata_and_markdown() -> None:
     loader = ContentLoader(CONTENT_ROOT)
 
     project = next(
-        project
-        for project in loader.load_projects()
-        if project["id"] == "pong-by-allevat"
+        project for project in loader.load_projects() if project["id"] == "pong-by-allevat"
     )
 
     body = loader.load_project_markdown(project, "pt-br")
