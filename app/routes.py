@@ -92,8 +92,7 @@ def render_page(
     # Build absolute URLs for each language version.
     site_url = site_settings["site_url"].rstrip("/")
     absolute_language_urls = {
-        language: f"{site_url}{path}"
-        for language, path in page_language_urls.items()
+        language: f"{site_url}{path}" for language, path in page_language_urls.items()
     }
 
     # Define default metadata for the current page.
@@ -111,6 +110,12 @@ def render_page(
 
     # Allow individual routes to override the default metadata.
     page_metadata.update(metadata or {})
+
+    # Ensure social sharing metadata always has a valid image.
+    if not page_metadata.get("og_image"):
+        page_metadata["og_image"] = (
+            f"{site_url}{url_for('static', filename='images/og-image-home.png')}"
+        )
 
     # Build the template context and allow page-specific overrides.
     context = {
